@@ -81,11 +81,14 @@
   <form class="enrol-form" id="enquiry-form">
     <h3>Send an enquiry</h3>
     <label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Enter your name" required>
-    <label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required>
+    <label for="email">Email address</label><input id="email" name="_replyto" type="email" placeholder="you@example.com" required>
     <label for="interest">I'm interested in</label><select id="interest" name="interest" required><option value="">Select a programme or service</option><option>PSID Training in AI</option><option>Microsoft Word & Typing</option><option>Excel Fluency</option><option>Apps & Web Design</option><option>AI & Automation Services</option><option>Other enquiry</option></select>
     <label for="message">Message</label><textarea id="message" name="message" rows="4" placeholder="Tell us what you'd like to learn or discuss."></textarea>
-    <button class="btn btn-green submit-btn" type="submit">Prepare enquiry <b>↗</b></button>
-    <p class="form-note">Submitting opens your email app with your enquiry addressed to Cyborg Tech. No information is stored on this website.</p>
+    <input type="hidden" name="_subject" value="New enquiry from the Cyborg Tech website">
+    <input type="hidden" name="_template" value="table">
+    <div class="hp-field" aria-hidden="true"><label for="website-check">Leave this field empty</label><input id="website-check" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+    <button class="btn btn-green submit-btn" type="submit">Send enquiry <b>↗</b></button>
+    <p class="form-note" id="form-status" role="status" aria-live="polite">Your enquiry will be sent to Cyborg Tech through our form service. Please do not include passwords or sensitive personal information.</p>
   </form>
 </section>
 </main>
